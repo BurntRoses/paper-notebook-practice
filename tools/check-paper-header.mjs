@@ -17,6 +17,15 @@ assert.deepEqual(catalogPaper(prepared),prepared,'catalog normalization must be 
 
 const header=renderPractice(prepared,{kind:'exam',screenOnly:true,css:'',runtime:''}).match(/<header class="paper-chunk exam-heading[^>]*>[\s\S]*?<\/header>/)?.[0];
 assert.ok(header,'exam header missing');
+assert.match(header,/^<header[^>]*style="text-align:center"/,'engineering qualification header must be centered');
+const explicitLeft=structuredClone(prepared);
+explicitLeft.presentation.headerAlign='left';
+assert.match(renderPractice(explicitLeft,{kind:'exam',screenOnly:true,css:'',runtime:''}),/<header class="paper-chunk exam-heading[^>]*style="text-align:left"/,'explicit source alignment must win');
+const original=structuredClone(prepared);
+original.generation.intent='original';
+const originalHeader=renderPractice(original,{kind:'exam',screenOnly:true,css:'',runtime:''}).match(/<header class="paper-chunk exam-heading[^>]*>/)?.[0];
+assert.ok(originalHeader);
+assert.doesNotMatch(originalHeader,/text-align:center/,'do not override authentic source layout');
 assert.equal((header.match(/考试时间/g)||[]).length,1);
 assert.equal((header.match(/满分/g)||[]).length,1);
 
@@ -44,5 +53,9 @@ for(const entry of catalog.topics){
   assert.deepEqual(normalized.presentation.metaLines,p.metaLines.map(line=>line.replace(/共\s*\d+\s*页[，,、\s]*/g,'')),entry.id+' explicit metadata must be preserved');
  }
  if(p.subtitle!==undefined)assert.equal(normalized.presentation.subtitle,p.subtitle,entry.id+' explicit subtitle must be preserved');
+ if(normalized.style.templateId==='engineering-professional'&&normalized.generation?.intent==='generate'&&p.headerAlign===undefined){
+  const markup=renderPractice(normalized,{kind:'exam',screenOnly:true,css:'',runtime:''});
+  assert.match(markup,/<header class="paper-chunk exam-heading[^>]*style="text-align:center"/,entry.id+' engineering qualification header must be centered');
+ }
 }
 console.log('Paper header regression checks passed ('+catalog.topics.length+' topic papers).');

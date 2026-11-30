@@ -23,7 +23,9 @@
       18,
       16
     ],
-    "metaLines": [],
+    "metaLines": [
+      "考试时间：240 分钟　满分：160 分"
+    ],
     "candidateFields": [
       "姓名：________________　准考证号：________________________"
     ],
@@ -52,7 +54,7 @@
     "endText": "",
     "sealStyle": "none",
     "projectMark": false,
-    "subtitle": "考试时间 240 分钟　满分 160 分"
+    "subtitle": ""
   },
   "authoring": {
     "routeId": "constructor-1",

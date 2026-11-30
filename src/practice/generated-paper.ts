@@ -14,7 +14,7 @@ export function catalogPaper(paper:PracticeDocument):PracticeDocument {
  presentation.language??=['ielts','language'].includes(layout.headerVariant)?'en':'zh';
  presentation.sourceLayout=true;
  if(!presentation.titleLines?.length)presentation.titleLines=[copy.title];
- if(copy.exam?.scope==='full'&&copy.generation?.intent==='generate'&&!presentation.subtitle&&
+ if(copy.exam?.scope==='full'&&copy.generation?.intent==='generate'&&presentation.subtitle===undefined&&
     !/原创|练习|课程考试|综合笔试/.test(copy.title)){
   presentation.subtitle=presentation.language==='en'?'Original Practice Paper':'原创模拟卷';
  }
@@ -30,7 +30,8 @@ export function catalogPaper(paper:PracticeDocument):PracticeDocument {
  }
  const specification=copy.exam?.specification??EXAM_SPECIFICATIONS.find(item=>item.id===copy.exam?.specificationId);
  const practiceTime=specification?.durationMinutes===null||copy.generation?.intent==='generate'&&copy.exam?.scope!=='full';
- if(!presentation.metaLines?.length&&copy.generation?.intent==='generate'){
+ // Missing fields receive defaults; explicit empty fields suppress them.
+ if(presentation.metaLines===undefined&&copy.generation?.intent==='generate'){
   presentation.metaLines=[paperInfoLine(paperLocale(copy),copy.durationMinutes,copy.totalScore,practiceTime,copy.exam?.scoreScale==='practice-weighted-100')];
  }
  const locale=paperLabels[paperLocale(copy)];

@@ -652,7 +652,7 @@
       "mode": "mock",
       "durationMinutes": 240,
       "totalScore": 160,
-      "sha256": "2ba7eb127d253aa453ac967d636cb96f049ac96e5f84791540214a0385058527"
+      "sha256": "477e26bdad3395dd9952756d413189cab5cd77185193774c227edbf46bfd79ef"
     },
     {
       "id": "constructor-1-cases-01",

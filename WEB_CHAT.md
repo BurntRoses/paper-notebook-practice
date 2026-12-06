@@ -4,6 +4,8 @@
 
 使用[网页会话提示词](skills/paper-notebook-practice/prompts/conversation-model.txt)；Codex、Claude Code、DeepSeek Harness、WorkBuddy 使用[智能体提示词](skills/paper-notebook-practice/prompts/coding-agent.txt)与 [AGENTS.md](AGENTS.md)。
 
+先按[统一任务入口](START.md)识别用户实际交付目标，再执行本页相关流程；纯数字化、原题重练与原卷复刻不擅自补题。可使用[通用及场景提示词](skills/paper-notebook-practice/prompts/universal-presets.md)。
+
 ## 读取项目与资料
 
 先读取 [Skill](skills/paper-notebook-practice/SKILL.md)、[出卷流程](skills/paper-notebook-practice/references/agent-workflow.md)、[学科与年级策略](skills/paper-notebook-practice/references/exam-authoring.md)、[作者源协议](skills/paper-notebook-practice/references/practice-contract.md)、[需求与版式收集](skills/paper-notebook-practice/references/design-intake.md)及[原卷复刻](skills/paper-notebook-practice/references/ocr-replica.md)。正式数据以 [practice.schema.json](skills/paper-notebook-practice/schemas/practice.schema.json) 为准。
